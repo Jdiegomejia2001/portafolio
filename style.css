@@ -1,0 +1,79 @@
+*{
+    padding: 0;
+    margin:0;
+}
+body{
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+.logo{
+    width: 15%;
+}
+
+header{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+    background-color: rgb(199, 198, 198);
+    margin-bottom: 40px;
+}
+
+nav{
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-direction:row;
+
+}
+
+nav a {
+    text-decoration: none;
+    font-size: 20px;
+    color:black;
+    padding: 12px;
+}
+nav a:hover{
+    background-color: green;
+    padding: 12px;
+    border-radius: 20px;
+    color: white;
+}
+.btn-revista{
+    background-color: rgb(181, 252, 74);
+    padding:12px;
+    border-radius: 20px;
+    border: none;
+    color: gray;
+}
+
+img{
+    width: 30%;
+    border-radius: 12px;
+}
+
+main{
+    display: flex;
+    justify-content: center;
+    gap:70px;
+    align-items: center;
+    
+}
+
+.banner{
+        width: 500px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}   
+
+.btn-uts{
+    text-decoration:none;
+    width:200px;
+    padding:25px;
+    background-color: rgb(85, 156, 103);    
+    border-radius: 20px;
+    border: none;
+    color: rgb(80, 78, 78);
+}
+
+

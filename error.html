@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 — Página no encontrada</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1: #f8f0ff;
+      --bg2: #fff7f0;
+      --accent: #7c3aed;
+      --accent-2: #06b6d4;
+    }
+    body{font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background: linear-gradient(135deg,var(--bg1),var(--bg2)); min-height:100vh; display:flex; align-items:center;}
+    .scene{position:relative; width:100%; padding:5rem 1rem;}
+    .card-404{background:rgba(255,255,255,0.9); border-radius:20px; box-shadow:0 10px 30px rgba(18,18,18,0.08); overflow:hidden}
+    .big-number{font-size:clamp(5rem,10vw,8rem); font-weight:800; line-height:0.85; color:var(--accent);}
+    .sub{font-size:1.05rem; color:#334155}
+    .muted{color:#64748b}
+
+    /* Decorative floating orbs */
+    .orb{position:absolute; border-radius:50%; filter:blur(24px); opacity:0.7; transform:translate3d(0,0,0)}
+    .orb.one{width:180px; height:180px; background:linear-gradient(45deg,var(--accent), #a78bfa); top:-40px; left:-40px; animation:float 8s ease-in-out infinite}
+    .orb.two{width:120px; height:120px; background:linear-gradient(45deg,var(--accent-2), #34d399); right:-30px; top:30%; animation:float 10s ease-in-out infinite;}
+    .orb.three{width:90px; height:90px; background:linear-gradient(45deg,#f97316, #fb7185); left:20%; bottom:-40px; animation:float 12s ease-in-out infinite}
+    @keyframes float{0%{transform:translateY(0) translateX(0)}50%{transform:translateY(-18px) translateX(8px)}100%{transform:translateY(0) translateX(0)}}
+
+    .cute-illustration{width:100%; max-width:360px}
+    .btn-ghost{background:transparent; border:1px solid rgba(124,58,237,0.12)}
+
+    /* subtle wave at the bottom */
+    .wave{position:absolute; left:0; right:0; bottom:0; height:140px; pointer-events:none}
+
+    @media (max-width:767px){
+      .scene{padding:3rem .8rem}
+      .big-number{font-size:5.5rem}
+    }
+  </style>
+</head>
+<body>
+  <div class="container scene">
+    <div class="orb one" aria-hidden="true"></div>
+    <div class="orb two" aria-hidden="true"></div>
+    <div class="orb three" aria-hidden="true"></div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-10">
+        <div class="card card-404 p-4 p-lg-5">
+          <div class="row align-items-center g-4">
+            <div class="col-md-6 text-center text-md-start">
+              <div class="big-number">404</div>
+              <h2 class="h4 mt-2">Uy... página no encontrada</h2>
+              <p class="sub muted">Parece que te perdiste en el ciberespacio. La página que buscas no existe o fue movida.</p>
+
+              <div class="mt-4 d-flex gap-2 flex-wrap">
+                <a href="/" class="btn btn-primary btn-lg shadow-sm">Volver al inicio</a>
+                <a href="/contacto" class="btn btn-outline-secondary btn-lg btn-ghost">Contactar soporte</a>
+                <button onclick="buscar()" class="btn btn-light btn-lg">Buscar en el sitio</button>
+              </div>
+
+              <div class="mt-3">
+                <small class="text-muted">Si crees que esto es un error, copia esta referencia y contáctanos: <code>ERR-404-PLZ</code></small>
+              </div>
+            </div>
+
+            <div class="col-md-6 text-center">
+              <!-- Cute SVG illustration -->
+              <svg class="cute-illustration" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de un mapa con lupa">
+                <defs>
+                  <linearGradient id="g1" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#60a5fa"/>
+                    <stop offset="100%" stop-color="#7c3aed"/>
+                  </linearGradient>
+                </defs>
+                <rect x="10" y="40" width="360" height="300" rx="20" fill="#fff" stroke="#e6e9ef" stroke-width="2"/>
+                <g transform="translate(40,70)">
+                  <path d="M0 0 L100 0 L100 60 L0 60 Z" fill="#f1f5f9" stroke="#e2e8f0"/>
+                  <path d="M20 20 L80 20" stroke="#c7d2fe" stroke-width="6" stroke-linecap="round"/>
+                  <circle cx="160" cy="80" r="38" fill="url(#g1)" opacity="0.95"/>
+                  <circle cx="156" cy="76" r="18" fill="#fff"/>
+                  <path d="M176 96 L210 130" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+
+                  <g transform="translate(0,120)">
+                    <path d="M0 0 C40 -20, 140 -20, 180 0" fill="#eef2ff" stroke="#e0e7ff"/>
+                    <text x="10" y="22" font-size="12" fill="#64748b">No encontramos esa página</text>
+                  </g>
+                </g>
+              </svg>
+
+              <div class="mt-3 muted">O explora la página principal para encontrar lo que buscas ✨</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative wave SVG -->
+        <svg class="wave" viewBox="0 0 1440 320" preserveAspectRatio="none">
+          <path fill="#fff" fill-opacity="0.7" d="M0,224L60,213.3C120,203,240,181,360,149.3C480,117,600,75,720,64C840,53,960,75,1080,96C1200,117,1320,139,1380,149.3L1440,160L1440,320L1380,320C1320,320,1200,320,1080,320C960,320,840,320,720,320C600,320,480,320,360,320C240,320,120,320,60,320L0,320Z"></path>
+        </svg>
+
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function buscar(){
+      const q = prompt('¿Qué quieres buscar en el sitio?')
+      if(q) location.href = '/?s=' + encodeURIComponent(q)
+    }
+
+    // small keyboard shortcut: press H to go home
+    document.addEventListener('keydown', (e)=>{
+      if(e.key.toLowerCase() === 'h') window.location.href = '/'
+    })
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
